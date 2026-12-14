@@ -8,7 +8,7 @@ const {
 } = require('../controllers/careersController');
 
 // Public form: few applications per visitor, and the resume stays in memory (up to 4 MB, one file).
-const applyLimiter = limiter(5, 'Too many applications. Try again later.');
+const applyLimiter = limiter('careers-apply', 5, 'Too many applications. Try again later.');
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 4 * 1024 * 1024, files: 1, fields: 10 } });
 
 const readResume = (req, res, next) => {

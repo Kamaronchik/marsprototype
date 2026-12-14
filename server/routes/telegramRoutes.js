@@ -4,7 +4,7 @@ const { authMiddleware, requireRole } = require('../middleware/deviceMiddleware'
 const { limiter } = require('../utils/rateLimit');
 const { createLink, getStatus, unlink, webhook } = require('../controllers/telegramController');
 
-const linkLimiter = limiter(20, 'Too many connection attempts. Please wait.');
+const linkLimiter = limiter('telegram-link', 20, 'Too many connection attempts. Please wait.');
 
 // The student connects or disconnects Telegram from the profile.
 router.get('/status', authMiddleware, requireRole('Student'), getStatus);

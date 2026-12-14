@@ -8,7 +8,7 @@ const {
 } = require('../controllers/battleController');
 
 // Starting battles is limited, so nobody can flood the database with them.
-const startLimiter = limiter(60, 'Too many battles started. Try again in 15 minutes.');
+const startLimiter = limiter('battle-start', 60, 'Too many battles started. Try again in 15 minutes.');
 
 router.use(authMiddleware);
 

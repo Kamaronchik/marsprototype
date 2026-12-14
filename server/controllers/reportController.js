@@ -3,6 +3,7 @@ const { handleDbError } = require('../utils/apiErrors');
 const { tashkentNow } = require('../utils/schedule');
 const { readRange, applyRange, applyDateRange } = require('../utils/financeRange');
 const { CATEGORIES } = require('./expenseController');
+const { fetchAll } = require('../utils/fetchAll');
 
 const sum = (rows) => rows.reduce((total, row) => total + Number(row.amount), 0);
 
@@ -15,9 +16,9 @@ const getReport = async (req, res) => {
   if (!range) return res.status(400).json({ message: 'Invalid date range' });
 
   const [payments, expenses, salaries, debtors, students] = await Promise.all([
-    applyRange(supabase.from('payments').select('amount'), range),
-    applyDateRange(supabase.from('expenses').select('category, amount'), range, 'expense_date'),
-    applyRange(supabase.from('teacher_salaries').select('amount'), range),
+    fetchAll(() => applyRange(supabase.from('payments').select('amount'), range).order('id')),
+    fetchAll(() => applyDateRange(supabase.from('expenses').select('category, amount'), range, 'expense_date').order('id')),
+    fetchAll(() => applyRange(supabase.from('teacher_salaries').select('amount'), range).order('id')),
     supabase.from('users').select('id, full_name').eq('role', 'Student').eq('payment_status', 'debtor').order('full_name').limit(200),
     supabase.from('users').select('id', { count: 'exact', head: true }).eq('role', 'Student').eq('status', 'active'),
   ]);

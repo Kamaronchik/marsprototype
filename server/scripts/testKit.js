@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // Shared helpers of the end-to-end test scripts (testShop.js, testPlatform.js).
 // Tests use fixed "zz_test_*" accounts: created once, switched to active for a run, blocked again at the end.
 const crypto = require('crypto');

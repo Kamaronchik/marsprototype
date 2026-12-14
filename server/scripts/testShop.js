@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of the coins shop against the real database.
 // Run AFTER 004_shop.sql and 005_rpc_shop.sql:  npm run test-shop
 // It uses fixed "zz_test_*" accounts, which are blocked again at the end.

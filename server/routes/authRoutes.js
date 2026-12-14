@@ -2,8 +2,8 @@ const express = require('express');
 const router = express.Router();
 const { limiter } = require('../utils/rateLimit');
 
-const loginLimiter = limiter(10, 'Too many login attempts. Try again in 15 minutes.');
-const codeLimiter = limiter(10, 'Too many code attempts. Try again in 15 minutes.');
+const loginLimiter = limiter('login', 10, 'Too many login attempts. Try again in 15 minutes.');
+const codeLimiter = limiter('login-code', 10, 'Too many code attempts. Try again in 15 minutes.');
 const { login, verifyDevice, resendCode, logout, me, getDevices, revokeDevice } = require('../controllers/authController');
 
 router.post('/login', loginLimiter, login);

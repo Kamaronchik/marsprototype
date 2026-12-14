@@ -3,6 +3,7 @@ const { handleDbError } = require('../utils/apiErrors');
 const { isUuid } = require('../utils/validate');
 const { saveMark } = require('../utils/saveMark');
 const { DAY_OPEN, DAY_CLOSE, toMinutes, toTime, tashkentNow } = require('../utils/schedule');
+const { fetchAll } = require('../utils/fetchAll');
 const {
   isDate, addDays, weekdayOf, isMarkingOpen, lessonEnd, buildStats, loadTeacherGroups, remindUnmarked,
 } = require('../utils/attendance');
@@ -163,11 +164,12 @@ const listUnmarked = async (req, res) => {
     .eq('status', 'active');
   if (error) return handleDbError(error, res);
 
-  const { data: records, error: recordsError } = await supabase
+  const { data: records, error: recordsError } = await fetchAll(() => supabase
     .from('attendance')
     .select('group_id, student_id, lesson_date')
     .gte('lesson_date', range.from)
-    .lte('lesson_date', range.to);
+    .lte('lesson_date', range.to)
+    .order('id'));
   if (recordsError) return handleDbError(recordsError, res);
 
   const unmarked = [];

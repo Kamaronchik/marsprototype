@@ -18,7 +18,7 @@ const unescape = (text) => text.replace(/\\'/g, "'");
 const PATTERNS = [
   /message:\s*'((?:[^'\\]|\\.)*)'/g,
   /return\s+'((?:[^'\\]|\\.)*)';/g,
-  /limiter\(\d+,\s*'((?:[^'\\]|\\.)*)'\)/g,
+  /limiter\('[a-z-]+',\s*\d+,\s*'((?:[^'\\]|\\.)*)'\)/g,
 ];
 
 const listMessages = () => {

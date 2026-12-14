@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // Checks the Telegram assistant end to end. Telegram and Gemini are replaced by fakes:
 // nothing is sent to a real chat and no model is called. Run:  npm run test-telegram
 const {

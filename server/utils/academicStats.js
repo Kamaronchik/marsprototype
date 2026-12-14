@@ -2,6 +2,7 @@ const supabase = require('../config/supabase');
 const { tashkentNow, toMinutes } = require('./schedule');
 const { addDays, weekdayOf } = require('./attendance');
 const { loadSlots } = require('./lessonDay');
+const { fetchAll } = require('./fetchAll');
 
 // All the numbers of the academic manager. Plain code and database queries: no AI here.
 // The AI only receives these numbers and explains them (see services/academicAi.js).
@@ -29,7 +30,7 @@ const missingLessons = async (days, filter, loaded) => {
   const now = tashkentNow();
   const from = addDays(now.date, -days);
   const slots = loaded ?? await loadSlots(filter);
-  const { data: held, error } = await supabase.from('lessons').select('group_id, date').gte('date', from);
+  const { data: held, error } = await fetchAll(() => supabase.from('lessons').select('group_id, date').gte('date', from).order('id'));
   if (error) throw error;
   const heldKeys = new Set(held.map((l) => `${l.group_id}:${l.date}`));
 
@@ -50,8 +51,8 @@ const unmarkedCount = async (slots) => {
   const now = tashkentNow();
   const from = addDays(now.date, -RISK_DAYS);
   const [{ data: members }, { data: marks }] = await Promise.all([
-    supabase.from('group_students').select('group_id, joined_at, student:users!group_students_student_id_fkey(status)'),
-    supabase.from('attendance').select('group_id, student_id, lesson_date').gte('lesson_date', from),
+    fetchAll(() => supabase.from('group_students').select('group_id, joined_at, student:users!group_students_student_id_fkey(status)').order('group_id').order('student_id')),
+    fetchAll(() => supabase.from('attendance').select('group_id, student_id, lesson_date').gte('lesson_date', from).order('id')),
   ]);
 
   let count = 0;
@@ -97,11 +98,12 @@ const riskStudents = async (subjectId = null) => {
   const gradesStart = addDays(today, -RISK_DAYS * 3);
 
   const [{ data: members, error }, { data: absences }, { data: grades }] = await Promise.all([
-    supabase
+    fetchAll(() => supabase
       .from('group_students')
-      .select('group_id, student:users!group_students_student_id_fkey(id, full_name, status), group:groups!group_students_group_id_fkey(name, status)'),
-    supabase.from('attendance').select('student_id, status').in('status', ['absent', 'late']).gte('lesson_date', windowStart),
-    supabase.from('grades').select('student_id, score, max_score, created_at').gte('created_at', `${gradesStart}T00:00:00Z`),
+      .select('group_id, student:users!group_students_student_id_fkey(id, full_name, status), group:groups!group_students_group_id_fkey(name, status)')
+      .order('group_id').order('student_id')),
+    fetchAll(() => supabase.from('attendance').select('student_id, status').in('status', ['absent', 'late']).gte('lesson_date', windowStart).order('id')),
+    fetchAll(() => supabase.from('grades').select('student_id, score, max_score, created_at').gte('created_at', `${gradesStart}T00:00:00Z`).order('id')),
   ]);
   if (error) throw error;
 
@@ -158,7 +160,7 @@ const teacherStats = async (subjectId = null) => {
   const [{ data: teachers, error }, { data: ratings }, { data: homework }, missing, { data: subjectGroups }] = await Promise.all([
     supabase.from('users').select('id, full_name').eq('role', 'Teacher').eq('status', 'active'),
     supabase.from('lesson_ratings').select('score, comment, created_at, lesson:lessons!inner(teacher_id, group_id, date, topic)').order('created_at', { ascending: false }).limit(1000),
-    supabase.from('homework').select('teacher_id, group_id, submissions:homework_submissions(score)').eq('status', 'active'),
+    fetchAll(() => supabase.from('homework').select('teacher_id, group_id, submissions:homework_submissions(score)').eq('status', 'active').order('id')),
     missingLessons(30, { subjectId }),
     supabase.from('groups').select('teacher_id').in('id', groupIds ?? []).eq('status', 'active'),
   ]);

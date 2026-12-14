@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of the academic manager: lessons with topics, ratings, risk list, AI reports, messages.
 // Run AFTER 013_academic_manager.sql:  npm run test-academic
 // Gemini and Telegram are replaced by fakes: nothing is sent anywhere and no model is called.

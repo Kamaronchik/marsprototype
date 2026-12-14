@@ -6,6 +6,7 @@ const { notify } = require('../utils/notify');
 const { changePaymentStatus } = require('../utils/students');
 const { tashkentNow, TIMEZONE } = require('../utils/schedule');
 const { readRange, applyRange } = require('../utils/financeRange');
+const { fetchAll } = require('../utils/fetchAll');
 
 const METHODS = ['cash', 'card', 'transfer'];
 const PERIOD_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -60,8 +61,8 @@ const getOverview = async (req, res) => {
   const [students, debtors, payments, salaries] = await Promise.all([
     supabase.from('users').select('id', { count: 'exact', head: true }).eq('role', 'Student').eq('status', 'active'),
     supabase.from('users').select('id', { count: 'exact', head: true }).eq('role', 'Student').eq('payment_status', 'debtor'),
-    supabase.from('payments').select('amount, paid_at').gte('paid_at', since),
-    supabase.from('teacher_salaries').select('amount, paid_at').gte('paid_at', since),
+    fetchAll(() => supabase.from('payments').select('amount, paid_at').gte('paid_at', since).order('id')),
+    fetchAll(() => supabase.from('teacher_salaries').select('amount, paid_at').gte('paid_at', since).order('id')),
   ]);
   const failed = [students, debtors, payments, salaries].find((r) => r.error);
   if (failed) return handleDbError(failed.error, res);

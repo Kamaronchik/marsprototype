@@ -5,6 +5,7 @@ const { isUuid } = require('../utils/validate');
 const { addStudentToGroup } = require('../utils/groups');
 const { topUp } = require('../utils/balance');
 const { logAction } = require('../utils/audit');
+const { fetchAll } = require('../utils/fetchAll');
 const { announceToStudent } = require('../utils/telegramAnnounce');
 
 const ROLES = ['Admin', 'Teacher', 'Financier', 'Student', 'AcademicManager'];
@@ -68,8 +69,8 @@ const isOwnerAccount = async (id) => {
 };
 
 const listUsers = async (req, res) => {
-  const { data, error } = await supabase
-    .from('users').select(COLUMNS).not('role', 'in', '(Owner,Auditor)').order('created_at', { ascending: false });
+  const { data, error } = await fetchAll(() => supabase
+    .from('users').select(COLUMNS).not('role', 'in', '(Owner,Auditor)').order('created_at', { ascending: false }).order('id'));
   if (error) return handleDbError(error, res);
   res.json({ users: data.map(toClient) });
 };

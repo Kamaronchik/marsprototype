@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of payments, debtors and teacher salaries against the real database.
 // Run:  npm run test-finance
 // Test payments and salaries are deleted at the end; the "zz_test_*" accounts are blocked again.

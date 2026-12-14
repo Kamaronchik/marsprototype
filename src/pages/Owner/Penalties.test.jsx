@@ -15,7 +15,8 @@ import authReducer from '../../features/auth/authSlice';
 import { clearFetchCache } from '../../lib/useFetch';
 import Penalties from './Penalties';
 
-const hasDatabase = !!(process.env.SUPABASE_URL && (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY));
+// Only with the separate test database (docs/testing.md): never on the real school.
+const hasDatabase = !!(process.env.TEST_SUPABASE_URL && process.env.TEST_SUPABASE_SECRET_KEY);
 const COMMENT = 'ZZ test: phone during the lesson';
 
 describe.skipIf(!hasDatabase)('penalties page, on the real server', () => {

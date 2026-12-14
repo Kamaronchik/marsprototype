@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of homework, grades and the AI tutor against the real database.
 // Run AFTER 011_learning.sql:  npm run test-learning
 // Test accounts are the fixed "zz_test_*" ones (blocked again at the end); the test group is deleted.

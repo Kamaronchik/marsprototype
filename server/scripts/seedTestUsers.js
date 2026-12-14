@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // Test accounts of every role plus a small fixture (two groups, one mark).
 // Run:  npm run seed-test-users
 // The accounts are called zz_test_*. Their passwords are random and never printed:

@@ -7,6 +7,7 @@ const { loadNames } = require('../utils/auditNames');
 const { tashkentNow } = require('../utils/schedule');
 const { afterCancel } = require('./penaltyController');
 const { hiddenFor, withoutIds } = require('../utils/bots');
+const { fetchAll } = require('../utils/fetchAll');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const db = require('../databaseService');
@@ -60,8 +61,8 @@ const overview = async (req, res) => {
   const [open, today, recent, resolved] = await Promise.all([
     real(supabase.from('violations').select('id', { count: 'exact', head: true }).in('status', OPEN_STATUSES)),
     real(supabase.from('violations').select('id', { count: 'exact', head: true }).gte('detected_at', dayStart)),
-    real(supabase.from('violations').select('user_id').gte('detected_at', monthAgo).not('user_id', 'is', null)),
-    real(supabase.from('violations').select('reaction_seconds').eq('status', 'resolved').gte('detected_at', monthAgo).not('reaction_seconds', 'is', null)),
+    fetchAll(() => real(supabase.from('violations').select('user_id').gte('detected_at', monthAgo).not('user_id', 'is', null)).order('id')),
+    fetchAll(() => real(supabase.from('violations').select('reaction_seconds').eq('status', 'resolved').gte('detected_at', monthAgo).not('reaction_seconds', 'is', null)).order('id')),
   ]);
   const failed = [open, today, recent, resolved].find((r) => r.error);
   if (failed) return handleDbError(failed.error, res);
@@ -206,7 +207,7 @@ const listStaff = async (req, res) => {
   const hidden = await hiddenFor(req.user); // test and demo accounts are not staff
   const [{ data: people, error }, { data: violations }] = await Promise.all([
     withoutIds(supabase.from('users').select('id, full_name, role, status').in('role', STAFF_ROLES), 'id', hidden).order('full_name'),
-    supabase.from('violations').select('user_id, status').not('user_id', 'is', null),
+    fetchAll(() => supabase.from('violations').select('user_id, status').not('user_id', 'is', null).order('id')),
   ]);
   if (error) return handleDbError(error, res);
 
@@ -421,8 +422,8 @@ const listFines = async (req, res) => {
 
   const [{ data, error, count }, month] = await Promise.all([
     withoutIds(list, 'user_id', hidden),
-    withoutIds(supabase.from('fines').select('user_id, amount, status, user:users!fines_user_id_fkey(full_name)')
-      .gte('issued_at', monthStart).neq('status', 'cancelled'), 'user_id', hidden),
+    fetchAll(() => withoutIds(supabase.from('fines').select('user_id, amount, status, user:users!fines_user_id_fkey(full_name)')
+      .gte('issued_at', monthStart).neq('status', 'cancelled'), 'user_id', hidden).order('id')),
   ]);
   if (error) return handleDbError(error, res);
 

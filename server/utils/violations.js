@@ -4,6 +4,7 @@ const { notify } = require('./notify');
 const { logAction } = require('./audit');
 const { sayTo, defaults } = require('./telegramBot');
 const { DAY_CLOSE, toMinutes, tashkentNow } = require('./schedule');
+const { hit } = require('./rateLimit');
 
 // The rules engine. Rule ATT_LATE: a lesson started, but the teacher has not marked the attendance.
 // Every run does three things:
@@ -197,12 +198,15 @@ const runAttendanceRule = async (now = tashkentNow()) => {
   return { created, resolved, escalated };
 };
 
-// For the places that run the engine "when somebody is online" (the bell): at most once a minute.
+// For the places that run the engine "when somebody is online" (the bell): at most once a minute
+// for the whole site. On Vercel there are many copies of the server, so the minute is counted in the
+// database (rate_limits); the local lastRun only saves a database trip inside one copy.
 let lastRun = 0;
 const runRulesThrottled = async () => {
   if (Date.now() - lastRun < 60 * 1000) return;
   lastRun = Date.now();
   try {
+    if (await hit('rules:attendance', 60) > 1) return; // another copy already ran them this minute
     await runAttendanceRule();
   } catch (error) {
     console.error('Rules error:', error.message);

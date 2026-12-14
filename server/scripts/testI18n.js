@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of the translation editor against the real database.
 // Run AFTER 007_battle.sql (it creates the "translations" table):  npm run test-i18n
 // The test changes one real text, checks it, and puts the original back.

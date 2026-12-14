@@ -89,7 +89,8 @@ const KEY = { Admin: 'admin', Financier: 'financier', Teacher: 'teacher', Academ
 // jsdom has no scrolling
 Element.prototype.scrollIntoView = () => {};
 
-const hasDatabase = !!(process.env.SUPABASE_URL && (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY));
+// Only with the separate test database (docs/testing.md): never on the real school.
+const hasDatabase = !!(process.env.TEST_SUPABASE_URL && process.env.TEST_SUPABASE_SECRET_KEY);
 
 describe.skipIf(!hasDatabase)('every page of every role, on the real server', () => {
   let app;

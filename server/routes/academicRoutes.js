@@ -8,7 +8,7 @@ const {
 const { getReport, refreshReport, makeDraft, sendMessage } = require('../controllers/aiReportController');
 
 // Every call to the AI costs money, so the number of calls is limited.
-const aiLimiter = limiter(40, 'Too many AI requests. Try again in 15 minutes.');
+const aiLimiter = limiter('academic-ai', 40, 'Too many AI requests. Try again in 15 minutes.');
 
 router.use(authMiddleware, requireRole('Admin', 'AcademicManager'));
 

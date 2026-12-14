@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of groups, rooms, students, notifications and attendance against the real database.
 // Run AFTER 006_platform.sql:  npm run test-platform
 // Test accounts are the fixed "zz_test_*" ones (blocked again at the end); test groups are deleted.

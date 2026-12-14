@@ -35,7 +35,9 @@ applied to a real database.
 | 020 | `020_fines.sql` | automatic fines for ignored warnings |
 | 021 | `021_applications_form.sql` | job application form: candidate e-mail, language, decision letter |
 | 022 | `022_mars_penalties.sql` | rules of Mars for penalties by auditors (index for the penalty list) |
-| 023+ | later files | see the list in this folder |
+| 023 | `023_rate_limits.sql` | attempt limits and the rules timer counted in the database (shared by all server copies) |
+| 024 | `024_cron_rules.sql` | the database calls the rules every 5 minutes (pg_cron); needs two Vault secrets first |
+| 025+ | later files | see the list in this folder |
 
 4. Put the keys into `.env` (see `.env.example`): `SUPABASE_URL` and `SUPABASE_SECRET_KEY`
    (Project settings -> API -> `service_role`). The secret key stays on the server only.

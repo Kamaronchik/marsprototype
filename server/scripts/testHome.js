@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // Checks the numbers behind the home screens: the next launch, ranks and XP, and the student overview.
 // Run:  npm run test-home
 const {

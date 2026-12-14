@@ -1,3 +1,4 @@
+process.env.MARS_TEST = '1'; // tests use the separate test database, never the real one (server/config/supabase.js)
 // End-to-end check of the Battle Arena against the real database.
 // Run AFTER 007_battle.sql and  npm run seed-battle :   npm run test-battle
 // Test accounts are the fixed "zz_test_*" ones. Finished battles stay (a reward row points at them).
