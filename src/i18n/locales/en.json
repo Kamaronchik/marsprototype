@@ -284,7 +284,7 @@
       "feature1": "Teachers take attendance in a couple of taps.",
       "feature2": "Students collect coins, play battles and shop for rewards.",
       "feature3": "Finance sees who has paid and who has not.",
-      "emailAdminSkip": "(admins can skip this)",
+      "emailAdminSkip": "(admins and the CEO can skip this)",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "forgot": "Forgot your password? Ask your administrator to reset it.",
