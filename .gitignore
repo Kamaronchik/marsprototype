@@ -34,3 +34,4 @@ server/.env
 # Database dumps (see docs/backup.md)
 *.dump
 *.sql.gz
+supabase/.temp
