@@ -6,6 +6,9 @@ const supabase = require('../config/supabase');
 const { hashCode, generateCode } = require('../utils/codes');
 const { logAction } = require('../utils/audit');
 
+// These roles log in with the username and the password only, without the e-mail and its code.
+const NO_EMAIL_ROLES = ['Admin', 'Owner'];
+
 const hashToken = (token) => {
   return crypto.createHash('sha256').update(token).digest('hex');
 };
@@ -42,9 +45,9 @@ const login = async (req, res) => {
 
     // 3. Verify password using bcrypt
     const isMatch = await bcrypt.compare(password, user.password_hash);
-    // Admin logs in with username + password only: no email check and no Gmail 2FA,
+    // The Admin and the CEO (role Owner) log in with username + password only: no email check and no Gmail 2FA,
     // even if an email is stored on the account.
-    const noEmailAdmin = user.role === 'Admin';
+    const noEmailAdmin = NO_EMAIL_ROLES.includes(user.role);
     const emailMatch = noEmailAdmin ||
       (!!user.email && !!email && user.email.toLowerCase() === String(email).trim().toLowerCase());
     if (!isMatch || !emailMatch) {
@@ -63,7 +66,7 @@ const login = async (req, res) => {
     const isTrusted = await db.isDeviceTrusted(user.id, deviceHash);
 
     if (isTrusted || noEmailAdmin) {
-      // Trusted device (or Admin without email, who has nowhere to get a code): create the session directly
+      // Trusted device (or Admin / CEO, who log in without a code): create the session directly
       const sessionToken = crypto.randomBytes(32).toString('hex');
       const sessionHash = hashToken(sessionToken);
       const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
