@@ -1,7 +1,7 @@
 // CLI script to create an Owner account (the person who reads the audit journal and the violations).
 // Run locally:  npm run create-owner      (several owners are allowed: run it again)
 // It is NOT an HTTP endpoint, and the Admin panel cannot create an Owner: nobody checks themselves.
-// The Owner signs in with e-mail and a code sent to it (2FA), like every role except the Admin.
+// The Owner signs in with the username and the password only (no e-mail code), like the Admin.
 const readline = require('readline');
 const bcrypt = require('bcryptjs');
 const supabase = require('../config/supabase');
@@ -26,7 +26,7 @@ const fail = (msg) => { console.error('Error: ' + msg); rl.close(); process.exit
   }
 
   const username = await ask('Username: ');
-  const email = (await ask('Email (2FA codes go here): ')).toLowerCase();
+  const email = (await ask('Email (for notifications): ')).toLowerCase();
   const fullName = await ask('Full name: ');
   const password = await ask('Password (min 12 chars): ', true);
   const repeat = await ask('Repeat password: ', true);
@@ -44,6 +44,6 @@ const fail = (msg) => { console.error('Error: ' + msg); rl.close(); process.exit
   if (error) fail('Insert failed: ' + error.message + ' (is migration 018_audit_system.sql applied?)');
 
   await logAction(null, 'owner.create', 'user', data.id, { username });
-  console.log(`Owner "${username}" created. Sign in on the site: a code will come to ${email}.`);
+  console.log(`Owner "${username}" created. Sign in on the site with the username and the password (leave Email empty).`);
   rl.close();
 })();
