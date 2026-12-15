@@ -14,7 +14,7 @@ const db = require('../databaseService');
 
 const MAX_PAGE_SIZE = 100;
 const OPEN_STATUSES = ['open', 'acknowledged', 'escalated'];
-const STAFF_ROLES = ['Teacher', 'AcademicManager', 'Financier', 'Admin'];
+const STAFF_ROLES = ['Teacher', 'Tutor', 'AcademicManager', 'Financier', 'Admin'];
 const LEVEL_ROLES = ['Teacher', 'AcademicManager', 'Admin', 'Owner'];
 
 const pageOf = (query) => {
@@ -261,8 +261,9 @@ const getStaff = async (req, res) => {
 const toRule = (r) => ({ code: r.code, title: r.title, enabled: r.enabled, severity: r.severity, levels: r.levels, fineAmount: r.fine_amount ?? 0, updatedAt: r.updated_at });
 
 const listRules = async (req, res) => {
-  // The rules of Mars (MARS_...) are picked by auditors by hand, so they are not on the page of the engine rules.
-  const { data, error } = await supabase.from('audit_rules').select('*').not('code', 'like', 'MARS%').order('code');
+  // The rules of Mars (MENTOR_..., TUTOR_..., and the old MARS_...) are picked by auditors by hand,
+  // so they are not on the page of the engine rules.
+  const { data, error } = await supabase.from('audit_rules').select('*').not('code', 'like', 'MARS%').not('code', 'like', 'MENTOR%').not('code', 'like', 'TUTOR%').order('code');
   if (error) return handleDbError(error, res);
   res.json({ rules: data.map(toRule) });
 };

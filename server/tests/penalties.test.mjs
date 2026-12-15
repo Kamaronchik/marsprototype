@@ -17,14 +17,14 @@ describe.skipIf(!hasDatabase)('penalties', () => {
   });
 
   const give = (role, body) => as(ctx.cookies[role]).post('/api/owner/penalties').send(body);
-  const base = () => ({ userId: ctx.users.teacher.id, ruleCode: 'MARS_3_2', comment: 'Phone in the lesson, 10:15' });
+  const base = () => ({ userId: ctx.users.teacher.id, ruleCode: 'MENTOR_3_7', comment: 'Phone in the lesson, 10:15' });
   const closeAs = (role, id, body) => as(ctx.cookies[role]).post(`/api/owner/violations/${id}/close`).send(body);
 
-  it('lists the 25 rules of Mars for the form', async () => {
+  it('lists the 69 rules of Mars (37 for mentors, 32 for tutors) for the form', async () => {
     const res = await as(ctx.cookies.auditor).get('/api/owner/mars-rules');
     expect(res.status).toBe(200);
-    expect(res.body.rules).toHaveLength(25);
-    expect(res.body.rules.find((r) => r.code === 'MARS_3_2')).toEqual({ code: 'MARS_3_2', number: '3.2', level: 'red' });
+    expect(res.body.rules).toHaveLength(69);
+    expect(res.body.rules.find((r) => r.code === 'MENTOR_3_7')).toEqual({ code: 'MENTOR_3_7', set: 'MENTOR', number: '3.7', levels: ['red'], effect: { key: 'lessonPct', pct: 30 } });
   });
 
   it('shows every teacher to the auditor', async () => {
@@ -45,6 +45,18 @@ describe.skipIf(!hasDatabase)('penalties', () => {
     expect((await give('auditor', { ...base(), comment: ' ' })).status).toBe(400);
     expect((await give('auditor', { ...base(), amount: -5 })).status).toBe(400);
     expect((await give('auditor', { ...base(), userId: ctx.users.admin.id })).status).toBe(404);
+    // A rule of tutors for a mentor, and a level the rule does not have.
+    expect((await give('auditor', { ...base(), ruleCode: 'TUTOR_5_6' })).status).toBe(400);
+    expect((await give('auditor', { ...base(), level: 'black' })).status).toBe(400);
+  });
+
+  it('gives a tutor a penalty by a rule of tutors, with the level the auditor chose', async () => {
+    const res = await give('auditor', { ...base(), userId: ctx.users.tutor.id, ruleCode: 'TUTOR_5_1', level: 'yellow' });
+    expect(res.status).toBe(201);
+    made.push(res.body.id);
+    const { data: v } = await supabase.from('violations').select('details').eq('id', res.body.id).single();
+    expect(v.details).toMatchObject({ ruleSet: 'TUTOR', ruleNumber: '5.1', level: 'yellow' });
+    expect((await give('auditor', { ...base(), userId: ctx.users.tutor.id })).status).toBe(400); // a rule of mentors
   });
 
   it('gives a penalty that goes to the CEO and to the teacher', async () => {
@@ -55,7 +67,7 @@ describe.skipIf(!hasDatabase)('penalties', () => {
     const { data: v } = await supabase.from('violations').select('*').eq('id', res.body.id).single();
     expect(v.status).toBe('open');
     expect(v.user_id).toBe(ctx.users.teacher.id);
-    expect(v.details).toMatchObject({ source: 'audit', ruleNumber: '3.2', level: 'red', issuedById: ctx.users.auditor.id });
+    expect(v.details).toMatchObject({ source: 'audit', ruleSet: 'MENTOR', ruleNumber: '3.7', level: 'red', issuedById: ctx.users.auditor.id });
 
     const { data: toCeo } = await supabase.from('notifications').select('type').eq('user_id', ctx.users.owner.id).eq('type', 'penalty.issued');
     expect(toCeo.length).toBeGreaterThan(0);
@@ -108,7 +120,7 @@ describe.skipIf(!hasDatabase)('penalties', () => {
   it('tells the teacher about every penalty taken back, not only the first one', async () => {
     const before = await supabase.from('notifications').select('id', { count: 'exact', head: true })
       .eq('user_id', ctx.users.teacher2.id).eq('type', 'penalty.removed');
-    for (const ruleCode of ['MARS_1_1', 'MARS_2_3']) {
+    for (const ruleCode of ['MENTOR_4_1', 'MENTOR_3_2']) {
       const res = await give('auditor', { ...base(), userId: ctx.users.teacher2.id, ruleCode });
       made.push(res.body.id);
       expect((await closeAs('auditor', res.body.id, { outcome: 'dismissed', comment: 'Not him on the video' })).status).toBe(200);
@@ -119,7 +131,7 @@ describe.skipIf(!hasDatabase)('penalties', () => {
   });
 
   it('lets the CEO confirm a penalty', async () => {
-    const res = await give('owner', { ...base(), ruleCode: 'MARS_2_2' });
+    const res = await give('owner', { ...base(), ruleCode: 'MENTOR_3_11' });
     expect(res.status).toBe(201);
     made.push(res.body.id);
     expect((await closeAs('owner', res.body.id, { outcome: 'resolved', comment: 'Seen on camera' })).status).toBe(200);

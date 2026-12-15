@@ -34,3 +34,7 @@ server/.env
 # Database dumps (see docs/backup.md)
 *.dump
 *.sql.gz
+
+# backups of env files
+.env.*
+!.env.example
