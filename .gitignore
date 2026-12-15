@@ -38,3 +38,4 @@ server/.env
 # backups of env files
 .env.*
 !.env.example
+supabase/.temp

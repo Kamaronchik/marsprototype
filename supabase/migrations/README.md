@@ -38,7 +38,8 @@ applied to a real database.
 | 023 | `023_rate_limits.sql` | attempt limits and the rules timer counted in the database (shared by all server copies) |
 | 024 | `024_cron_rules.sql` | the database calls the rules every 5 minutes (pg_cron); needs two Vault secrets first |
 | 025 | `025_rules_2026_10_14.sql` | rules of Mars 14.10.2026: role Tutor, 37 mentor and 32 tutor rules, old MARS_ rules off |
-| 026+ | later files | see the list in this folder |
+| 026 | `026_push_tokens.sql` | browser push tokens (Firebase) for penalty notifications |
+| 027+ | later files | see the list in this folder |
 
 4. Put the keys into `.env` (see `.env.example`): `SUPABASE_URL` and `SUPABASE_SECRET_KEY`
    (Project settings -> API -> `service_role`). The secret key stays on the server only.
