@@ -282,7 +282,7 @@
       "feature1": "O'qituvchilar davomatni bir-ikki bosishda belgilaydi.",
       "feature2": "O'quvchilar koin yig'adi, bahslarda o'ynaydi va do'kondan sovg'a tanlaydi.",
       "feature3": "Moliyachilar kim to'lagani va kim to'lamaganini ko'radi.",
-      "emailAdminSkip": "(admin o'tkazib yuborishi mumkin)",
+      "emailAdminSkip": "(admin va CEO o'tkazib yuborishi mumkin)",
       "showPassword": "Parolni ko'rsatish",
       "hidePassword": "Parolni yashirish",
       "forgot": "Parolni unutdingizmi? Administratordan uni tiklashni so'rang.",
