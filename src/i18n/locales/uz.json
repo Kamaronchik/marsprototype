@@ -93,7 +93,8 @@
       "fines": "Jarimalar",
       "password": "Mening parolim",
       "sectionMine": "Mening akkauntim",
-      "penalties": "Jazolar"
+      "penalties": "Jazolar",
+      "leaderboard": "Reyting"
     },
     "bell": {
       "title": "Bildirishnomalar",
@@ -1653,6 +1654,22 @@
         "MARS_4_3": "O'quvchini urish, haqorat qilish yoki jazolash",
         "MARS_4_4": "Qiz o'quvchini bezovta qilish"
       }
+    },
+    "leaderboard": {
+      "title": "Reyting",
+      "studentSubtitle": "Guruhingda va butun maktabda o'rning. XP darslar, battllar va baholardan keladi.",
+      "staffSubtitle": "O‘quvchilar XP bo'yicha: qatnashgan darslar, yutilgan battllar va baholar.",
+      "school": "Butun maktab",
+      "group": "Guruh",
+      "placeOf": "{{total}} tadan {{place}}-o'rin",
+      "toNext": "«{{rank}}» unvonigacha {{xp}} XP",
+      "topRank": "Eng yuqori unvon",
+      "you": "Sen",
+      "empty": "Bu yerda hali o'quvchilar yo'q.",
+      "howTitle": "XP qanday olinadi",
+      "howLesson": "Qatnashgan dars: 10 XP",
+      "howBattle": "Yutilgan battl: 25 XP",
+      "howGrades": "Baholar: ball bo'yicha dars uchun 5 gacha, uy vazifasi 10, test 20, loyiha 30 gacha"
     }
   }
 }

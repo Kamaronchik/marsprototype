@@ -93,7 +93,8 @@
       "fines": "Fines",
       "password": "My password",
       "sectionMine": "My account",
-      "penalties": "Penalties"
+      "penalties": "Penalties",
+      "leaderboard": "Ranking"
     },
     "bell": {
       "title": "Notifications",
@@ -1653,6 +1654,22 @@
         "MARS_4_3": "Hit, insulted or punished a student",
         "MARS_4_4": "Harassing a girl student"
       }
+    },
+    "leaderboard": {
+      "title": "Ranking",
+      "studentSubtitle": "Your place among your crew and the whole school. XP comes from lessons, battles and marks.",
+      "staffSubtitle": "Students by XP: lessons attended, battles won and marks.",
+      "school": "Whole school",
+      "group": "Group",
+      "placeOf": "Place {{place}} of {{total}}",
+      "toNext": "{{xp}} XP to {{rank}}",
+      "topRank": "Top rank reached",
+      "you": "You",
+      "empty": "No students here yet.",
+      "howTitle": "How to earn XP",
+      "howLesson": "Lesson attended: 10 XP",
+      "howBattle": "Battle won: 25 XP",
+      "howGrades": "Marks: up to 5 for a lesson, 10 for homework, 20 for a test, 30 for a project, by score"
     }
   }
 }

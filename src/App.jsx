@@ -30,6 +30,7 @@ const Expenses = lazy(() => import('./pages/shared/Expenses'));
 const Reports = lazy(() => import('./pages/shared/Reports'));
 const Applications = lazy(() => import('./pages/shared/Applications'));
 const MySchedule = lazy(() => import('./pages/shared/MySchedule'));
+const Leaderboard = lazy(() => import('./pages/shared/Leaderboard'));
 
 const FinancierLayout = lazy(() => import('./layouts/Financier/FinancierLayout'));
 const FinanceOverview = lazy(() => import('./pages/shared/FinanceOverview'));
@@ -75,6 +76,7 @@ const StudentProfile = lazy(() => import('./pages/Student/Profile'));
 const StudentHomework = lazy(() => import('./pages/Student/Homework'));
 const StudentGrades = lazy(() => import('./pages/Student/Grades'));
 const Tutor = lazy(() => import('./pages/Student/Tutor'));
+const StudentLeaderboard = lazy(() => import('./pages/Student/Leaderboard'));
 
 const AppRoutes = () => {
   const dispatch = useDispatch();
@@ -114,6 +116,7 @@ const AppRoutes = () => {
             <Route path="expenses" element={<Expenses />} />
             <Route path="reports" element={<Reports />} />
             <Route path="applications" element={<Applications />} />
+            <Route path="leaderboard" element={<Leaderboard />} />
           </Route>
 
           {/* Financier Routes */}
@@ -151,6 +154,7 @@ const AppRoutes = () => {
             <Route path="homework" element={<TeacherHomework />} />
             <Route path="grades" element={<TeacherGrades />} />
             <Route path="coins" element={<TeacherCoins />} />
+            <Route path="leaderboard" element={<Leaderboard />} />
           </Route>
 
           {/* Academic manager Routes */}
@@ -171,6 +175,7 @@ const AppRoutes = () => {
             <Route path="groups" element={<AcademicGroups />} />
             <Route path="subjects" element={<Subjects />} />
             <Route path="applications" element={<Applications />} />
+            <Route path="leaderboard" element={<Leaderboard />} />
           </Route>
 
           {/* CEO panel (role Owner) and read-only view for the auditor. */}
@@ -208,6 +213,7 @@ const AppRoutes = () => {
             <Route path="homework" element={<StudentHomework />} />
             <Route path="grades" element={<StudentGrades />} />
             <Route path="tutor" element={<Tutor />} />
+            <Route path="leaderboard" element={<StudentLeaderboard />} />
             <Route path="battle" element={<BattleArena />} />
             <Route path="battle/:id" element={<BattleRoom />} />
             <Route path="shop" element={<Shop />} />

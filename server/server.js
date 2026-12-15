@@ -36,6 +36,7 @@ const subjectRoutes = require('./routes/subjectRoutes');
 const careersRoutes = require('./routes/careersRoutes');
 const ownerRoutes = require('./routes/ownerRoutes');
 const cronRoutes = require('./routes/cronRoutes');
+const leaderboardRoutes = require('./routes/leaderboardRoutes');
 const { requestContext } = require('./utils/requestContext');
 
 const app = express();
@@ -84,6 +85,7 @@ app.use('/api/subjects', subjectRoutes);
 app.use('/api/careers', careersRoutes);
 app.use('/api/owner', ownerRoutes);
 app.use('/api/cron', cronRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Mars Space Backend is running' });

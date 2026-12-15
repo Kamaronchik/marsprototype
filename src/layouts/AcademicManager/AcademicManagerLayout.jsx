@@ -1,4 +1,4 @@
-import { LayoutDashboard, CalendarDays, BookOpenText, AlertTriangle, GraduationCap, Users, BookMarked, ListChecks, Briefcase } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, BookOpenText, AlertTriangle, GraduationCap, Users, BookMarked, ListChecks, Briefcase, Trophy } from 'lucide-react';
 import AppShell from '../../shells/AppShell';
 
 const menuItems = [
@@ -9,6 +9,7 @@ const menuItems = [
   { label: 'nav.teachers', path: '/academic/teachers', icon: GraduationCap },
   { label: 'nav.groups', path: '/academic/groups', icon: Users },
   { label: 'nav.students', path: '/academic/roster', icon: ListChecks },
+  { label: 'nav.leaderboard', path: '/academic/leaderboard', icon: Trophy },
   { label: 'nav.subjects', path: '/academic/subjects', icon: BookMarked },
   { label: 'nav.applications', path: '/academic/applications', icon: Briefcase },
 ];

@@ -1,4 +1,4 @@
-import { LayoutDashboard, UserCircle, ClipboardCheck, Gift, Swords, BookOpenCheck, Award, Bot, CalendarDays } from 'lucide-react';
+import { LayoutDashboard, UserCircle, ClipboardCheck, Gift, Swords, BookOpenCheck, Award, Bot, CalendarDays, Trophy } from 'lucide-react';
 import AppShell from '../../shells/AppShell';
 import StudentHomeProvider from '../../features/student/StudentHomeProvider';
 
@@ -10,6 +10,7 @@ const menuItems = [
   { label: 'nav.grades', path: '/student/grades', icon: Award },
   { label: 'nav.mySchedule', path: '/student/schedule', icon: CalendarDays },
   { label: 'nav.attendance', path: '/student/attendance', icon: ClipboardCheck },
+  { label: 'nav.leaderboard', path: '/student/leaderboard', icon: Trophy },
   { label: 'nav.battle', path: '/student/battle', icon: Swords, end: false },
   { label: 'nav.shop', path: '/student/shop', icon: Gift },
   { label: 'nav.profile', path: '/student/profile', icon: UserCircle },

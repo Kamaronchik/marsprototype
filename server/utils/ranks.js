@@ -1,6 +1,9 @@
-// A student's rank and experience (XP), earned by showing up and by winning battles.
+// A student's rank and experience (XP), earned by showing up, by winning battles and by good marks.
 const XP_PER_LESSON = 10;
 const XP_PER_WIN = 25;
+
+// The most XP one mark can give (for a full score). Half the score = half the XP.
+const XP_PER_GRADE = { lesson: 5, homework: 10, test: 20, project: 30 };
 
 // The lowest XP of each rank, in order.
 const RANKS = [
@@ -10,7 +13,14 @@ const RANKS = [
   { key: 'commander', from: 700 },
 ];
 
-const xpOf = ({ lessonsAttended, battlesWon }) => lessonsAttended * XP_PER_LESSON + battlesWon * XP_PER_WIN;
+// XP from marks: each mark gives its share of the XP for its kind.
+const gradeXpOf = (grades) => grades.reduce((sum, g) => {
+  const most = XP_PER_GRADE[g.kind] ?? 0;
+  return sum + Math.round((g.score / g.max_score) * most);
+}, 0);
+
+const xpOf = ({ lessonsAttended, battlesWon, gradeXp = 0 }) =>
+  lessonsAttended * XP_PER_LESSON + battlesWon * XP_PER_WIN + gradeXp;
 
 // Where this XP puts the student: the rank, the next rank, and the progress between them.
 const rankFor = (xp) => {
@@ -28,4 +38,13 @@ const rankFor = (xp) => {
   };
 };
 
-module.exports = { XP_PER_LESSON, XP_PER_WIN, RANKS, xpOf, rankFor };
+// Places in a list sorted by XP: equal XP shares a place (1, 2, 2, 4).
+const withPlaces = (rows) => {
+  const sorted = [...rows].sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+  return sorted.map((row, i) => {
+    const firstSame = sorted.findIndex((r) => r.xp === row.xp);
+    return { ...row, place: firstSame === -1 ? i + 1 : firstSame + 1 };
+  });
+};
+
+module.exports = { XP_PER_LESSON, XP_PER_WIN, XP_PER_GRADE, RANKS, gradeXpOf, xpOf, rankFor, withPlaces };
