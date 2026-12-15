@@ -36,6 +36,8 @@ const FinancierLayout = lazy(() => import('./layouts/Financier/FinancierLayout')
 const FinanceOverview = lazy(() => import('./pages/shared/FinanceOverview'));
 
 const TeacherLayout = lazy(() => import('./layouts/Teacher/TeacherLayout'));
+const TutorLayout = lazy(() => import('./layouts/Tutor/TutorLayout'));
+const MyRules = lazy(() => import('./pages/shared/MyRules'));
 const TeacherHome = lazy(() => import('./features/teacher/TeacherHome'));
 const TeacherAttendance = lazy(() => import('./pages/Teacher/Attendance'));
 const MyGroups = lazy(() => import('./pages/Teacher/MyGroups'));
@@ -155,6 +157,19 @@ const AppRoutes = () => {
             <Route path="grades" element={<TeacherGrades />} />
             <Route path="coins" element={<TeacherCoins />} />
             <Route path="leaderboard" element={<Leaderboard />} />
+            <Route path="rules" element={<MyRules />} />
+          </Route>
+
+          {/* Tutor Routes: a tutor sits in the coworking; for now the site shows the rules of Mars */}
+          <Route
+            path="/tutor"
+            element={
+              <ProtectedRoute allowedRoles={['Tutor']}>
+                <TutorLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<MyRules />} />
           </Route>
 
           {/* Academic manager Routes */}

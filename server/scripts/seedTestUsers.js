@@ -12,6 +12,7 @@ const ACCOUNTS = [
   ['admin', 'Admin'],
   ['teacher', 'Teacher'],
   ['teacher2', 'Teacher'],
+  ['tutor', 'Tutor'],
   ['academic', 'AcademicManager'],
   ['financier', 'Financier'],
   ['student', 'Student'],

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, ClipboardCheck, Coins, BookOpenCheck, Award, BookOpenText, CalendarDays, Trophy } from 'lucide-react';
+import { LayoutDashboard, Users, ClipboardCheck, Coins, BookOpenCheck, Award, BookOpenText, CalendarDays, Trophy, ScrollText } from 'lucide-react';
 import AppShell from '../../shells/AppShell';
 
 const menuItems = [
@@ -11,6 +11,7 @@ const menuItems = [
   { label: 'nav.leaderboard', path: '/teacher/leaderboard', icon: Trophy },
   { label: 'nav.myGroups', path: '/teacher/groups', icon: Users },
   { label: 'nav.coins', path: '/teacher/coins', icon: Coins },
+  { label: 'nav.marsRules', path: '/teacher/rules', icon: ScrollText },
 ];
 
 const TeacherLayout = () => <AppShell menuItems={menuItems} eyebrow="eyebrow.teacher" />;

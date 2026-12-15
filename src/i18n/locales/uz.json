@@ -41,7 +41,8 @@
       "Student": "O'quvchi",
       "AcademicManager": "O'quv bo'limi mudiri",
       "Owner": "CEO",
-      "Auditor": "Auditor"
+      "Auditor": "Auditor",
+      "Tutor": "Tyutor"
     },
     "nav": {
       "overview": "Umumiy ko'rinish",
@@ -94,7 +95,8 @@
       "password": "Mening parolim",
       "sectionMine": "Mening akkauntim",
       "penalties": "Jazolar",
-      "leaderboard": "Reyting"
+      "leaderboard": "Reyting",
+      "marsRules": "Mars qoidalari"
     },
     "bell": {
       "title": "Bildirishnomalar",
@@ -133,7 +135,7 @@
       "application_new": "Ishga yangi ariza: {{name}}",
       "penalty_issued": "{{auditorName}} jazo berdi: {{teacherName}}, {{rule}}-qoida. Qaroringiz kerak",
       "penalty_cancelled": "Auditor jazoni olib tashladi: {{teacherName}}, {{rule}}-qoida{{reason}}",
-      "penalty_received": "Siz mentorlar ichki qoidasining {{rule}}-bandini buzdingiz. Iltimos, qoidalarga amal qiling",
+      "penalty_received": "Siz Mars ichki qoidalarining {{rule}}-bandini buzdingiz. Iltimos, qoidalarga rioya qiling",
       "penalty_removed": "{{rule}}-qoida bo'yicha jazo olib tashlandi{{reason}}"
     },
     "errors": {
@@ -677,7 +679,8 @@
       "Teacher": "O'qituvchilar",
       "Student": "O'quvchilar",
       "Financier": "Moliyachilar",
-      "AcademicManager": "O'quv bo'limi mudirlari"
+      "AcademicManager": "O'quv bo'limi mudirlari",
+      "Tutor": "Tyutorlar"
     },
     "settings": {
       "title": "Sozlamalar",
@@ -919,7 +922,9 @@
       "this_application_has_no_e_mail": "Bu arizada pochta yo'q",
       "the_letter_was_not_sent_try_again_later": "Xat yuborilmadi. Keyinroq urinib ko'ring.",
       "choose_a_rule": "Qoidani tanlang",
-      "describe_what_happened_3_to_500_characters": "Nima bo'lganini yozing (3 dan 500 belgigacha)"
+      "describe_what_happened_3_to_500_characters": "Nima bo'lganini yozing (3 dan 500 belgigacha)",
+      "choose_a_level": "Darajani tanlang",
+      "this_rule_is_not_for_this_person": "Bu qoida bu xodimning roli uchun emas"
     },
     "ranks": {
       "cadet": "Kursant",
@@ -933,7 +938,8 @@
       "teacher": "Komandir stansiyasi",
       "finance": "Logistika bo'limi",
       "academic": "O'quv bo'limi",
-      "owner": "Ega kuzatuv punkti"
+      "owner": "Ega kuzatuv punkti",
+      "tutor": "Tyutor"
     },
     "home": {
       "navigation": "Asosiy navigatsiya",
@@ -1257,7 +1263,8 @@
         "Student": "o'quvchi",
         "AcademicManager": "o'quv bo'limi mudiri",
         "Owner": "CEO",
-        "Auditor": "auditor"
+        "Auditor": "auditor",
+        "Tutor": "tyutor"
       },
       "actions": {
         "user": {
@@ -1581,11 +1588,11 @@
     "penalty": {
       "title": "Jazolar",
       "hintCeo": "Auditorlar Mars qoidalari bo'yicha bergan jazolar. Har birini tasdiqlang yoki bekor qiling, sabab majburiy.",
-      "hintAuditor": "O'qituvchini va buzilgan qoidani tanlang. Jazo CEO ga boradi. Uni faqat sabab bilan olib tashlash mumkin.",
+      "hintAuditor": "Mentor yoki tyutorni va buzilgan qoidani tanlang. Jazo CEO'ga yuboriladi. Uni faqat sabab bilan olib tashlash mumkin.",
       "newTitle": "Yangi jazo",
-      "teacher": "O'qituvchi (jami {{total}})",
+      "teacher": "Xodim (jami {{total}})",
       "searchTeacher": "Ism bo'yicha qidirish",
-      "noTeachers": "O'qituvchilar topilmadi",
+      "noTeachers": "Mentor va tyutorlar topilmadi",
       "ruleLabel": "Qoida",
       "chooseRule": "Qoidani tanlang",
       "amount": "Jarima, so'm (ixtiyoriy)",
@@ -1628,32 +1635,101 @@
         "black": "Tushuntirish xati; korxona qaroriga ko'ra ishdan ozod etish yoki lavozimni tushirish, bonus va KPI berilmaydi."
       },
       "rule": {
-        "MARS_1_1": "Hududda bedjik taqish",
-        "MARS_1_2": "O'quvchilar darsda chalg'iyapti",
-        "MARS_1_3": "Darsdan keyin parta va stullar tartibga keltirilmagan",
-        "MARS_2_1": "Kechikish yoki Verifix orqali check-in yo'q",
-        "MARS_2_2": "Tashqi ko'rinish va kiyinish qoidasi",
-        "MARS_2_3": "Coworkingda shovqin va gaplashish",
-        "MARS_2_4": "Kompaniya jihozlaridan ehtiyotsiz foydalanish",
-        "MARS_2_5": "Muammo haqida filial rahbariga xabar berilmagan",
-        "MARS_2_6": "Dars 6+ daqiqa kech tugatilgan",
-        "MARS_2_7": "Kun davomida ikkinchi marta bedjiksiz",
-        "MARS_3_1": "Dars o'z vaqtida boshlanmagan yoki kelmagan",
-        "MARS_3_2": "Dars vaqtida telefon",
-        "MARS_3_3": "Dars vaqtida xonani tark etgan",
-        "MARS_3_4": "Dars vaqtida ovqatlanish",
-        "MARS_3_5": "Qiz o'quvchi bilan shaxsiy chat yoki o'quvchi bilan yolg'iz",
-        "MARS_3_6": "O'quvchilar bilan diniy mavzular",
-        "MARS_3_7": "Administratsiya hududida bemaqsad",
-        "MARS_3_8": "Darsda o'yin, musiqa, kino yoki ijtimoiy tarmoqlar",
-        "MARS_3_9": "Dars vaqtida uxlash",
-        "MARS_3_10": "Coworkingda uxlash",
-        "MARS_3_11": "O'quvchilarni haqorat qilish",
-        "MARS_4_1": "Hududda urushish, janjal yoki so'kinish",
-        "MARS_4_2": "Hududda spirtli ichimlik yoki tamaki",
-        "MARS_4_3": "O'quvchini urish, haqorat qilish yoki jazolash",
-        "MARS_4_4": "Qiz o'quvchini bezovta qilish"
-      }
+        "MENTOR_2_1": "O'quvchini urgan, haqoratlagan, masxara qilgan yoki jazolagan",
+        "MENTOR_2_2": "O'quvchi bilan romantik, flirt yoki jinsiy munosabat",
+        "MENTOR_2_3": "Yopiq xonada o'quvchi bilan yolg'iz qolgan",
+        "MENTOR_2_4": "O'quvchi bilan shaxsiy yozishma, qo'ng'iroq yoki ijtimoiy tarmoq",
+        "MENTOR_2_5": "O'quvchi bilan ortiqcha jismoniy aloqa",
+        "MENTOR_2_6": "O'quvchilar bilan din, siyosat yoki shaxsiy hayot haqida suhbat",
+        "MENTOR_2_7": "Ota-onalar roziligisiz surat yoki ma'lumotlarni berish",
+        "MENTOR_2_8": "O'quvchi yoki ota-onadan pul yoki sovg'a olgan",
+        "MENTOR_2_9": "O'quvchilar mojarosi yoki bullingni to'xtatmagan",
+        "MENTOR_2_10": "O'quvchiga xavf haqida xabar bermagan (zo'ravonlikni yashirgan — Black)",
+        "MENTOR_3_1": "Beydjsiz (kun ichida ikkinchi marta — Yellow)",
+        "MENTOR_3_2": "Darsdan 5 daqiqa oldin kelmagan yoki Verifix'da belgilanmagan",
+        "MENTOR_3_3": "Dars kech boshlangan (5 daqiqagacha — Yellow, 6+ — Red)",
+        "MENTOR_3_4": "Dars 6+ daqiqa kech tugagan",
+        "MENTOR_3_5": "Ogohlantirishsiz va uzrsiz kelmagan",
+        "MENTOR_3_6": "Dars paytida sinfni tark etgan",
+        "MENTOR_3_7": "Darsda telefondan foydalangan",
+        "MENTOR_3_8": "Darsda ovqatlangan",
+        "MENTOR_3_9": "Darsda o'yin, musiqa, film yoki ijtimoiy tarmoq",
+        "MENTOR_3_10": "Darsda yoki koworkingda uxlagan",
+        "MENTOR_3_11": "Tashqi ko'rinish va kiyinish qoidasi",
+        "MENTOR_3_12": "Darsdan keyin partalar yig'ilmagan yoki jihozlarga e'tiborsizlik",
+        "MENTOR_3_13": "Koworkingda shovqin va ishga aloqasiz suhbat",
+        "MENTOR_3_14": "Ma'muriyat zonasida ishsiz turgan",
+        "MENTOR_3_15": "Muammo haqida filial rahbariga xabar bermagan",
+        "MENTOR_3_16": "Hamkasblarni haqorat qilgan yoki kamsitgan",
+        "MENTOR_3_17": "Markaz atrofida (500 m) mushtlashish, janjal yoki so'kinish",
+        "MENTOR_3_18": "Markaz yaqinida alkogol yoki tamaki, yoki ishda mast",
+        "MENTOR_4_1": "Darsga tayyorlanmagan",
+        "MENTOR_4_2": "Dars tavsiya etilgan tuzilmada emas",
+        "MENTOR_4_3": "Sinfni kuzatmagan yoki o'quvchilarni nazoratsiz qoldirgan",
+        "MENTOR_4_4": "O'quvchini kamsitgan yoki nazoratsiz chiqarib yuborgan (2.1 kabi)",
+        "MENTOR_4_5": "Davomat, baho yoki vazifa LMS'ga dars kuni kiritilmagan",
+        "MENTOR_4_6": "Ota-onalar bilan aloqa yo'q yoki ish va daromad va'da qilgan",
+        "MENTOR_4_7": "Markaz materiallari yoki LMS parollarini bergan",
+        "MENTOR_4_8": "Oylik hisobot topshirmagan",
+        "MENTOR_4_9": "Markazdan tashqari dars yoki master-klassda qoidabuzarlik",
+        "TUTOR_2_1": "O'quvchini urgan, haqoratlagan, masxara qilgan yoki jazolagan",
+        "TUTOR_2_2": "O'quvchi bilan romantik, flirt yoki jinsiy munosabat",
+        "TUTOR_2_3": "Yopiq xonada o'quvchi bilan yolg'iz qolgan",
+        "TUTOR_2_4": "O'quvchi bilan shaxsiy yozishma, qo'ng'iroq yoki ijtimoiy tarmoq",
+        "TUTOR_2_5": "O'quvchi bilan ortiqcha jismoniy aloqa",
+        "TUTOR_2_6": "O'quvchilar bilan din, siyosat yoki shaxsiy hayot haqida suhbat",
+        "TUTOR_2_7": "Ota-onalar roziligisiz surat yoki ma'lumotlarni berish",
+        "TUTOR_2_8": "O'quvchi yoki ota-onadan pul yoki sovg'a olgan",
+        "TUTOR_2_9": "O'quvchilar mojarosi yoki bullingni to'xtatmagan",
+        "TUTOR_2_10": "O'quvchiga xavf haqida xabar bermagan (zo'ravonlikni yashirgan — Black)",
+        "TUTOR_2_11": "Qoidabuzarlik haqida xabar bergan odamni ta'qib qilgan",
+        "TUTOR_3_1": "Beydjsiz (kun ichida ikkinchi marta — Yellow)",
+        "TUTOR_3_2": "Ogohlantirishsiz va uzrsiz kelmagan",
+        "TUTOR_3_3": "Mashg'ulot paytida ovqatlangan",
+        "TUTOR_3_4": "Koworkingda uxlagan",
+        "TUTOR_3_5": "Tashqi ko'rinish va kiyinish qoidasi",
+        "TUTOR_3_6": "Markaz jihozlariga e'tiborsizlik",
+        "TUTOR_3_7": "Koworkingda shovqin va ishga aloqasiz suhbat",
+        "TUTOR_3_8": "Ma'muriyat zonasida ishsiz turgan",
+        "TUTOR_3_9": "Muammo haqida filial rahbariga xabar bermagan",
+        "TUTOR_3_10": "Hamkasblarni haqorat qilgan yoki kamsitgan",
+        "TUTOR_3_11": "Markaz atrofida (500 m) mushtlashish, janjal yoki so'kinish",
+        "TUTOR_3_12": "Markaz yaqinida alkogol yoki tamaki, yoki ishda mast",
+        "TUTOR_4_1": "O'quvchini kamsitgan yoki qo'rqitgan (2.1 kabi)",
+        "TUTOR_4_2": "Markaz materiallari yoki LMS parollarini bergan",
+        "TUTOR_5_1": "Kechikish (Red) yoki Verifix'da belgi yo'q (Yellow)",
+        "TUTOR_5_2": "Qo'shimcha dars o'z vaqtida boshlanmagan",
+        "TUTOR_5_3": "Koworkingdagi o'quvchilarga yordam bermagan",
+        "TUTOR_5_4": "Ish joyini 15+ daqiqa tark etgan",
+        "TUTOR_5_5": "Koworkingda tartibsizlik yoki rangli ichimlik shaxsiy krujkadan emas",
+        "TUTOR_5_6": "Ish vaqtida telefondan foydalangan",
+        "TUTOR_5_7": "Ish vaqtida o'yin, musiqa, film yoki ijtimoiy tarmoq"
+      },
+      "section": {
+        "MENTOR_2": "Bolalarni himoya qilish",
+        "MENTOR_3": "Ish intizomi",
+        "MENTOR_4": "Darslar va ota-onalar bilan ishlash",
+        "TUTOR_2": "Bolalarni himoya qilish",
+        "TUTOR_3": "Ish intizomi",
+        "TUTOR_4": "O'quvchilar bilan ishlash",
+        "TUTOR_5": "Tyutorlarning o'ziga xos jihatlari"
+      },
+      "effect": {
+        "dismissal": "Ishdan bo'shatish",
+        "monthPct": "Umumiy oylik maoshdan −{{pct}}%",
+        "lessonPct": "Shu dars uchun −{{pct}}%",
+        "groupPct": "Shu guruh uchun −{{pct}}%",
+        "salaryPct": "Oylik maoshdan −{{pct}}%",
+        "late": "Birinchi marta — shu dars uchun −10%; xuddi shu darsga ikkinchi marta — −50%; oy davomida boshqa darsga ikkinchi marta — −30%",
+        "asBroken": "Daraja — buzilgan band darajasi bo'yicha",
+        "valid3m": "Amal qilish muddati: 3 oy",
+        "valid12m": "Amal qilish muddati: 12 oy",
+        "badge": "Eslatma: 1 kun; Yellow: 3 oy"
+      },
+      "choosePersonFirst": "Avval xodimni tanlang",
+      "levelLabel": "Daraja",
+      "myRulesTitle": "Mars qoidalari",
+      "myRulesHint": "Sizning rolingiz uchun ichki qoidalar, 14.10.2026 tahriri. Rang — qoidabuzarlik darajasi."
     },
     "leaderboard": {
       "title": "Reyting",

@@ -71,9 +71,9 @@ describe.skipIf(!hasDatabase)('penalties page, on the real server', () => {
 
     fireEvent.click(teacher);
     expect(teacher.getAttribute('aria-checked')).toBe('true');
-    await screen.findByRole('option', { name: /3\.2 · Телефон во время урока/ });
-    fireEvent.change(screen.getByLabelText('Правило'), { target: { value: 'MARS_3_2' } });
-    expect(screen.getByText(/Объяснительная на имя руководителя/)).toBeTruthy();
+    await screen.findByRole('option', { name: /3\.7 · Телефон во время урока/ });
+    fireEvent.change(screen.getByLabelText('Правило'), { target: { value: 'MENTOR_3_7' } });
+    expect(screen.getByText('−30% за этот урок')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Что случилось'), { target: { value: COMMENT } });
     fireEvent.click(screen.getByRole('button', { name: 'Выдать наказание' }));
 

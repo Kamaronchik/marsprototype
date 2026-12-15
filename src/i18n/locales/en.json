@@ -41,7 +41,8 @@
       "Student": "Student",
       "AcademicManager": "Academic manager",
       "Owner": "CEO",
-      "Auditor": "Auditor"
+      "Auditor": "Auditor",
+      "Tutor": "Tutor"
     },
     "nav": {
       "overview": "Overview",
@@ -94,7 +95,8 @@
       "password": "My password",
       "sectionMine": "My account",
       "penalties": "Penalties",
-      "leaderboard": "Ranking"
+      "leaderboard": "Ranking",
+      "marsRules": "Rules of Mars"
     },
     "bell": {
       "title": "Notifications",
@@ -133,7 +135,7 @@
       "application_new": "New job application: {{name}}",
       "penalty_issued": "{{auditorName}} gave a penalty: {{teacherName}}, rule {{rule}}. Your decision is needed",
       "penalty_cancelled": "An auditor took back a penalty: {{teacherName}}, rule {{rule}}{{reason}}",
-      "penalty_received": "You broke rule {{rule}} of the internal rules for mentors. Please follow the rules",
+      "penalty_received": "You broke rule {{rule}} of the internal rules of Mars. Please keep the rules",
       "penalty_removed": "The penalty for rule {{rule}} was taken back{{reason}}"
     },
     "errors": {
@@ -677,7 +679,8 @@
       "Teacher": "Teachers",
       "Student": "Students",
       "Financier": "Finance",
-      "AcademicManager": "Academic managers"
+      "AcademicManager": "Academic managers",
+      "Tutor": "Tutors"
     },
     "settings": {
       "title": "Settings",
@@ -919,7 +922,9 @@
       "this_application_has_no_e_mail": "This application has no e-mail",
       "the_letter_was_not_sent_try_again_later": "The letter was not sent. Try again later.",
       "choose_a_rule": "Choose a rule",
-      "describe_what_happened_3_to_500_characters": "Describe what happened (3 to 500 characters)"
+      "describe_what_happened_3_to_500_characters": "Describe what happened (3 to 500 characters)",
+      "choose_a_level": "Choose a level",
+      "this_rule_is_not_for_this_person": "This rule is not for this person"
     },
     "ranks": {
       "cadet": "Cadet",
@@ -933,7 +938,8 @@
       "teacher": "Commander's station",
       "finance": "Logistics bay",
       "academic": "Study office",
-      "owner": "Owner bridge"
+      "owner": "Owner bridge",
+      "tutor": "Tutor"
     },
     "home": {
       "navigation": "Main navigation",
@@ -1257,7 +1263,8 @@
         "Student": "Student",
         "AcademicManager": "Academic manager",
         "Owner": "CEO",
-        "Auditor": "auditor"
+        "Auditor": "auditor",
+        "Tutor": "tutor"
       },
       "actions": {
         "user": {
@@ -1581,11 +1588,11 @@
     "penalty": {
       "title": "Penalties",
       "hintCeo": "Penalties by the rules of Mars from auditors. Confirm or cancel each one, a reason is required.",
-      "hintAuditor": "Choose a teacher and the broken rule. The penalty goes to the CEO. It can be taken back only with a reason.",
+      "hintAuditor": "Choose a mentor or a tutor and the broken rule. The penalty goes to the CEO. It can be taken back only with a reason.",
       "newTitle": "New penalty",
-      "teacher": "Teacher ({{total}} in total)",
+      "teacher": "Mentor or tutor ({{total}} in all)",
       "searchTeacher": "Search by name",
-      "noTeachers": "No teachers found",
+      "noTeachers": "No mentors or tutors found",
       "ruleLabel": "Rule",
       "chooseRule": "Choose a rule",
       "amount": "Fine, sum (optional)",
@@ -1628,32 +1635,101 @@
         "black": "An explanatory letter; by the decision of the company, dismissal or demotion, no bonus and KPI."
       },
       "rule": {
-        "MARS_1_1": "Badge on the premises",
-        "MARS_1_2": "Students distracted in the lesson",
-        "MARS_1_3": "Desks and chairs not tidied after the lesson",
-        "MARS_2_1": "Late or no Verifix check-in",
-        "MARS_2_2": "Appearance and dress code",
-        "MARS_2_3": "Noise and chatter in the coworking area",
-        "MARS_2_4": "Careless with company equipment",
-        "MARS_2_5": "Did not report a problem to the branch head",
-        "MARS_2_6": "Lesson ended 6+ minutes late",
-        "MARS_2_7": "No badge for the second time in a day",
-        "MARS_3_1": "Lesson not started on time or no-show",
-        "MARS_3_2": "Phone during the lesson",
-        "MARS_3_3": "Left the classroom during the lesson",
-        "MARS_3_4": "Eating during the lesson",
-        "MARS_3_5": "Private chat with a girl student or alone with a student",
-        "MARS_3_6": "Religious talk with students",
-        "MARS_3_7": "In the admin area without a reason",
-        "MARS_3_8": "Games, music, films or social media in the lesson",
-        "MARS_3_9": "Sleeping in the lesson",
-        "MARS_3_10": "Sleeping in the coworking area",
-        "MARS_3_11": "Insulting students",
-        "MARS_4_1": "Fight, quarrel or swearing on the premises",
-        "MARS_4_2": "Alcohol or tobacco on the premises",
-        "MARS_4_3": "Hit, insulted or punished a student",
-        "MARS_4_4": "Harassing a girl student"
-      }
+        "MENTOR_2_1": "Hit, insulted, mocked or punished a student",
+        "MENTOR_2_2": "Romance, flirting or sexual behaviour with a student",
+        "MENTOR_2_3": "Alone with a student in a closed room",
+        "MENTOR_2_4": "Private chat, calls or social media with a student",
+        "MENTOR_2_5": "Unneeded physical contact with a student",
+        "MENTOR_2_6": "Religion, politics or private life in talks with students",
+        "MENTOR_2_7": "Student photos without parental consent, or shared their data",
+        "MENTOR_2_8": "Took money or a gift from a student or parents",
+        "MENTOR_2_9": "Did not stop bullying or a conflict between students",
+        "MENTOR_2_10": "Did not report a danger to a student (hid abuse — Black)",
+        "MENTOR_3_1": "No badge (second time in a day — Yellow)",
+        "MENTOR_3_2": "Came later than 5 minutes before the lesson or no Verifix check-in",
+        "MENTOR_3_3": "Lesson started late (up to 5 min — Yellow, 6+ min — Red)",
+        "MENTOR_3_4": "Lesson ended 6+ minutes late",
+        "MENTOR_3_5": "Absent without notice or a good reason",
+        "MENTOR_3_6": "Left the class during the lesson",
+        "MENTOR_3_7": "Phone during the lesson",
+        "MENTOR_3_8": "Eating during the lesson",
+        "MENTOR_3_9": "Games, music, films or social media in the lesson",
+        "MENTOR_3_10": "Sleeping in the lesson or in the coworking",
+        "MENTOR_3_11": "Appearance and dress code",
+        "MENTOR_3_12": "Desks not tidied after the lesson or careless with equipment",
+        "MENTOR_3_13": "Noise and chatting in the coworking",
+        "MENTOR_3_14": "Idle in the admin area",
+        "MENTOR_3_15": "Did not report a problem to the branch head",
+        "MENTOR_3_16": "Rude to or humiliated colleagues",
+        "MENTOR_3_17": "Fight, quarrel or swearing near the centre (500 m)",
+        "MENTOR_3_18": "Alcohol or tobacco near the centre, or drunk at work",
+        "MENTOR_4_1": "Not prepared for the lesson",
+        "MENTOR_4_2": "Lesson not in the recommended structure",
+        "MENTOR_4_3": "Not watching the class or left students unsupervised",
+        "MENTOR_4_4": "Humiliated a student or sent them out unsupervised (as 2.1)",
+        "MENTOR_4_5": "Attendance, marks or homework not in the LMS on the lesson day",
+        "MENTOR_4_6": "No contact with parents, or promised a job and income",
+        "MENTOR_4_7": "Gave away the centre's materials or LMS passwords",
+        "MENTOR_4_8": "No monthly report",
+        "MENTOR_4_9": "Breach at an off-site lesson or master class",
+        "TUTOR_2_1": "Hit, insulted, mocked or punished a student",
+        "TUTOR_2_2": "Romance, flirting or sexual behaviour with a student",
+        "TUTOR_2_3": "Alone with a student in a closed room",
+        "TUTOR_2_4": "Private chat, calls or social media with a student",
+        "TUTOR_2_5": "Unneeded physical contact with a student",
+        "TUTOR_2_6": "Religion, politics or private life in talks with students",
+        "TUTOR_2_7": "Student photos without parental consent, or shared their data",
+        "TUTOR_2_8": "Took money or a gift from a student or parents",
+        "TUTOR_2_9": "Did not stop bullying or a conflict between students",
+        "TUTOR_2_10": "Did not report a danger to a student (hid abuse — Black)",
+        "TUTOR_2_11": "Harassed someone for honestly reporting a breach",
+        "TUTOR_3_1": "No badge (second time in a day — Yellow)",
+        "TUTOR_3_2": "Absent without notice or a good reason",
+        "TUTOR_3_3": "Eating during lessons",
+        "TUTOR_3_4": "Sleeping in the coworking",
+        "TUTOR_3_5": "Appearance and dress code",
+        "TUTOR_3_6": "Careless with the centre's equipment",
+        "TUTOR_3_7": "Noise and chatting in the coworking",
+        "TUTOR_3_8": "Idle in the admin area",
+        "TUTOR_3_9": "Did not report a problem to the branch head",
+        "TUTOR_3_10": "Rude to or humiliated colleagues",
+        "TUTOR_3_11": "Fight, quarrel or swearing near the centre (500 m)",
+        "TUTOR_3_12": "Alcohol or tobacco near the centre, or drunk at work",
+        "TUTOR_4_1": "Humiliated or threatened a student (as 2.1)",
+        "TUTOR_4_2": "Gave away the centre's materials or LMS passwords",
+        "TUTOR_5_1": "Late (Red) or no Verifix mark (Yellow)",
+        "TUTOR_5_2": "Extra lesson did not start on time",
+        "TUTOR_5_3": "Does not help students in the coworking",
+        "TUTOR_5_4": "Left the workplace for 15+ minutes",
+        "TUTOR_5_5": "Mess in the coworking or a coloured drink not from own mug",
+        "TUTOR_5_6": "Phone during working hours",
+        "TUTOR_5_7": "Games, music, films or social media during working hours"
+      },
+      "section": {
+        "MENTOR_2": "Child protection",
+        "MENTOR_3": "Work discipline",
+        "MENTOR_4": "Lessons and work with parents",
+        "TUTOR_2": "Child protection",
+        "TUTOR_3": "Work discipline",
+        "TUTOR_4": "Work with students",
+        "TUTOR_5": "A tutor's own rules"
+      },
+      "effect": {
+        "dismissal": "Dismissal",
+        "monthPct": "−{{pct}}% of the whole monthly pay",
+        "lessonPct": "−{{pct}}% for this lesson",
+        "groupPct": "−{{pct}}% for this group",
+        "salaryPct": "−{{pct}}% of the monthly salary",
+        "late": "First time −10% for the lesson; second time in the same lesson −50%; second time in a month in another lesson −30%",
+        "asBroken": "The level of the broken rule",
+        "valid3m": "The mark lasts 3 months",
+        "valid12m": "The mark lasts 12 months",
+        "badge": "A reminder lasts 1 day, Yellow 3 months"
+      },
+      "choosePersonFirst": "Choose a person first",
+      "levelLabel": "Level",
+      "myRulesTitle": "Rules of Mars",
+      "myRulesHint": "The internal rules for your role, version of 14.10.2026. The colour is the level of the breach."
     },
     "leaderboard": {
       "title": "Ranking",
