@@ -24,11 +24,11 @@
   --mars-deep: 0 52 214;
   --mars-tint: 229 236 255;
   --on-accent: 255 255 255;
-  --moss: 5 150 105;
+  --moss: 4 120 87;
   --moss-tint: 220 245 236;
   --ochre: 180 83 9;
   --ochre-tint: 253 240 214;
-  --brick: 220 38 38;
+  --brick: 185 28 28;
   --brick-tint: 254 226 226;
   --sky: 37 99 235;
   --sky-tint: 224 234 255;
@@ -134,17 +134,6 @@ body {
   }
 }
 
-.horizon-rover {
-  animation: rover-drive 90s linear infinite;
-}
-@keyframes rover-drive {
-  from {
-    transform: translate(-140px, 214px);
-  }
-  to {
-    transform: translate(1260px, 214px);
-  }
-}
 
 .live-dot {
   animation: live-pulse 1.6s ease-in-out infinite;
@@ -158,7 +147,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .gauge-arc,
-  .horizon-rover,
   .live-dot {
     animation: none;
   }
