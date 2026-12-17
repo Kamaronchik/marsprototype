@@ -761,7 +761,7 @@
       "invalid_verification_code": "Неверный код подтверждения",
       "logged_out_successfully": "Вы вышли из аккаунта",
       "login_successful": "Вход выполнен",
-      "mars_space_backend_is_running": "Сервер Mars Space работает",
+      "mars_space_backend_is_running": "Сервер TezCode Academy работает",
       "monthly_price_must_be_a_whole_number": "Цена в месяц должна быть целым числом",
       "name_1_100_characters": "Название: от 1 до 100 символов",
       "name_1_60_characters": "Название: от 1 до 60 символов",
@@ -1581,7 +1581,7 @@
     "apply": {
       "loginQuestion": "Хотите работать у нас?",
       "loginLink": "Подать заявку",
-      "title": "Работа в Mars Space",
+      "title": "Работа в TezCode Academy",
       "text": "Расскажите о себе и приложите резюме. Мы рассмотрим заявку и пришлём ответ на вашу почту.",
       "backToLogin": "Вернуться ко входу",
       "fullName": "Имя и фамилия",

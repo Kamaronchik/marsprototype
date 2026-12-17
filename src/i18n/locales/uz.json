@@ -759,7 +759,7 @@
       "invalid_verification_code": "Tasdiqlash kodi noto'g'ri",
       "logged_out_successfully": "Siz akkauntdan chiqdingiz",
       "login_successful": "Kirish bajarildi",
-      "mars_space_backend_is_running": "Mars Space serveri ishlayapti",
+      "mars_space_backend_is_running": "TezCode Academy serveri ishlayapti",
       "monthly_price_must_be_a_whole_number": "Oylik narx butun son bo'lishi kerak",
       "name_1_100_characters": "Nomi: 1 dan 100 belgigacha",
       "name_1_60_characters": "Nomi: 1 dan 60 belgigacha",
@@ -1577,7 +1577,7 @@
     "apply": {
       "loginQuestion": "Bizda ishlashni xohlaysizmi?",
       "loginLink": "Ariza topshirish",
-      "title": "Mars Space da ish",
+      "title": "TezCode Academy da ish",
       "text": "O'zingiz haqingizda yozing va rezyumeni biriktiring. Arizani ko'rib chiqib, javobni pochtangizga yuboramiz.",
       "backToLogin": "Kirish sahifasiga qaytish",
       "fullName": "Ism va familiya",
