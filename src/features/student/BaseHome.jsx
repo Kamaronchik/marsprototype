@@ -64,13 +64,13 @@ const BaseHome = () => {
     <>
       <section className="relative mb-6 overflow-hidden rounded-[2rem] shadow-lg">
         <Horizon className="absolute inset-0 h-full w-full" />
-        <div className="relative flex flex-wrap items-end justify-between gap-6 px-7 pb-24 pt-10 text-[#fff4e8] sm:px-10">
+        <div className="relative flex flex-wrap items-end justify-between gap-6 px-7 pb-24 pt-10 text-white sm:px-10">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ffd9a8]">{t('eyebrow.student')}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7da2ff]">{t('eyebrow.student')}</p>
             <h1 className="mt-2 font-display text-4xl font-semibold leading-tight drop-shadow sm:text-5xl">{t(greetingKey())}, {firstNameOf(user)}</h1>
-            <p className="mt-2 text-sm text-[#ffe6cc]">{t(`ranks.${rank.key}`)} · {t('home.xpValue', { xp: rank.xp })}</p>
+            <p className="mt-2 text-sm text-[#c7d4f5]">{t(`ranks.${rank.key}`)} · {t('home.xpValue', { xp: rank.xp })}</p>
           </div>
-          <div className="rounded-2xl bg-black/25 px-4 py-3">
+          <div className="rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15 backdrop-blur">
             <RankBadge rank={rank} size={64} />
           </div>
         </div>

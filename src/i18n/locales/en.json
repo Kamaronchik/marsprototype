@@ -759,7 +759,7 @@
       "invalid_verification_code": "Invalid verification code",
       "logged_out_successfully": "Logged out successfully",
       "login_successful": "Login successful",
-      "mars_space_backend_is_running": "Mars Space Backend is running",
+      "mars_space_backend_is_running": "TezCode Academy Backend is running",
       "monthly_price_must_be_a_whole_number": "Monthly price must be a whole number",
       "name_1_100_characters": "Name: 1-100 characters",
       "name_1_60_characters": "Name: 1-60 characters",
@@ -1577,7 +1577,7 @@
     "apply": {
       "loginQuestion": "Want to work with us?",
       "loginLink": "Apply for a job",
-      "title": "Work at Mars Space",
+      "title": "Work at TezCode Academy",
       "text": "Tell us about yourself and attach your resume. We will look at the application and answer by e-mail.",
       "backToLogin": "Back to sign in",
       "fullName": "Full name",

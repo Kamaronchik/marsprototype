@@ -22,7 +22,7 @@ export default {
         ink: token('ink'),
         'ink-soft': token('ink-soft'),
         'ink-faint': token('ink-faint'),
-        // The accent colour (rust)
+        // The accent colour (TezCode blue; the name stays "mars" so pages need no edits)
         mars: token('mars'),
         'mars-deep': token('mars-deep'),
         'mars-tint': token('mars-tint'),
@@ -40,7 +40,7 @@ export default {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
@@ -51,6 +51,7 @@ export default {
       },
       boxShadow: {
         xl: 'var(--shadow-xl)',
+        card: 'var(--shadow-card)',
       },
     },
   },
