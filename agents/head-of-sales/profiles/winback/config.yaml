@@ -1,0 +1,23 @@
+# Возврат потерянных клиентов: кому, когда и что написать.
+# Модель и ключи здесь не указаны: их задаёт владелец Hermes через "hermes model".
+agent:
+  max_turns: 30
+  reasoning_effort: medium
+  disabled_toolsets: [terminal, file, code_execution, browser, computer_use, web, search, delegation, connections, catalog, skills, session_search, memory, cronjob]
+approvals:
+  mode: manual
+  cron_mode: deny
+  single_query_mode: deny
+  unattended_mode: deny
+platform_toolsets:
+  cli: [sales]
+  cron: [sales]
+mcp_servers:
+  sales:
+    command: node
+    args: ["${MARS_SALES_DIR}/mcp-sales/src/server.ts"]
+    env:
+      SALES_ROLE: winback
+    tools:
+      resources: false
+      prompts: false

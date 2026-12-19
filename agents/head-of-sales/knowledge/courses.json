@@ -1,0 +1,8 @@
+{
+  "_note": "ТЕСТОВЫЕ курсы и возраст, выдуманы для проверки. Цены неизвестны (null). Заменить данными академии.",
+  "courses": [
+    { "id": "scratch", "name": "Scratch", "age_min": 8, "age_max": 12, "price": null },
+    { "id": "python", "name": "Python", "age_min": 12, "age_max": 17, "price": null },
+    { "id": "frontend", "name": "Frontend", "age_min": 14, "age_max": 18, "price": null }
+  ]
+}
